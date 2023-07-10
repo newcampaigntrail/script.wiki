@@ -46,7 +46,7 @@ Question 17 (this one needs some extra work): President Biden just called you an
 
 # Answers
 
-Answers are initiated by a dash (`-`), and then the answer text follows. They must be contained within a question. Here are some examples:
+Answers are initiated by a dash (`-`), and then the answer text follows. They must be contained within a question. You can only have a maximum of four answers per question. Here are some examples:
 
 ```
 Question: Example question.
@@ -66,10 +66,40 @@ Feedback is contained within answers, and is enclosed within parentheses (`()`).
 Question: Example question.
 - Answer!
 (You shot yourself in the foot with this one!)
-```
-
-```
-Question: Another example question.
 -Answer without space following the dash.
 ( Feedback with spaces inside the brackets. )
+```
+
+# Answer Effects
+
+There are currently two types of answer effects supported by CampaignScript (this is at the time of writing; this may be out of date): global effects and state effects.
+
+## Global effects
+
+Global effects can be initiated by the phrase `Affects` within an answer. Subsequently, the candidate must be specified by name, pk, or `self` (for affecting the player's candidate). The connective may be excluded for shorthand, and `Affects` may be shortened to `+`. Examples:
+
+```
+Question: Example question.
+- Answer 1.
+(Feedback)
+Affects self by 0.1
+Affects Trump by -0.05
+
+- Answer 2!
+(More feedback.)
++ Biden 0.05
++ 301 by -0.01
+```
+
+## State effects
+
+State effects can be initiated by the phrase `Affects state` within an answer. Subsequently, specify the state (by name or pk; use "_" in place of spaces for places like "New York"). Then specify the amount by, and then then the affected candidate (connectives may be excluded for shorthand, and `Affects state` may be shortened to `+*`). Examples:
+
+```
+Question: Example question.
+- Answer 1.
+(Feedback)
+Affects state Alabama by -0.2 for Trump
++* New_York 0.1 self
++* 1101 0.2 Biden
 ```
