@@ -72,7 +72,7 @@ Question: Example question.
 
 # Answer Effects
 
-There are currently two types of answer effects supported by CampaignScript (this is at the time of writing; this may be out of date): global effects and state effects.
+There are currently three types of answer effects supported by CampaignScript (this is at the time of writing; this may be out of date): global effects, state effects, and issue effects.
 
 ## Global effects
 
@@ -103,3 +103,19 @@ Affects state Alabama by -0.2 for Trump
 +* New_York 0.1 self
 +* 1101 0.2 Biden
 ```
+
+## Issue effects
+
+State effects can be initiated by the phrase `Affects issue` within an answer. Subsequently, specify the issue in order of its display on the map list (or more precisely, its order; counting starts from 1), or its pk. The pk must be placed in the format of `pk_[pk goes here]`, for example: `pk_100`. Then specify the issue score to apply, and then then the affected candidate (connectives may be excluded for shorthand, and `Affects issue` may be shortened to `+-`). Examples:
+
+```
+Question: Test
+- Answer
+(Feedback)
++ self 0.1
+Affects issue 2 by 0.5 with 1
++- 1 0.5 1
++- pk_114 by -0.6 with 2
+```
+
+**IMPORTANT:** If you are inserting issue effects via the list rather than pk, **ENSURE YOUR ISSUES_JSON DECLARATION COMES BEFORE THE ISSUE EFFECTS WHEN PASTING THE CODE 2.**
